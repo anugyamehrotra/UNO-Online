@@ -69,7 +69,7 @@ public class GameButtonGUI extends JButton {
     /**
      * Method to override default Swing painting to render a custom rounded rectangle background
      * Applies anti-aliasing for smooth edging and dynamically changes color based on hover state (hidden via image)
-     * * @param graphics standard Graphics context for drawing component
+     * @param graphics standard Graphics context for drawing component
      */
     @Override
     protected void paintComponent(Graphics graphics) {
