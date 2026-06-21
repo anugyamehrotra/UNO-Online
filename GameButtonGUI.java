@@ -60,9 +60,6 @@ public class GameButtonGUI extends JButton {
                 isHovered = false;
                 repaint();
             }
-
-            
-
         });
     }
 

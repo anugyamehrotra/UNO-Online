@@ -15,7 +15,6 @@ public class MainGUI extends JFrame {
         add(gamePanel);
     }
 
-
     // Uno Online -- HOW TO
     // TO RUN GUI BASED PROGRAM:
         // RUN MAINGUI.JAVA TO INTERACT WITH VISUAL-BASED UNO GAME.
