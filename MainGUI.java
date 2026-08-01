@@ -19,7 +19,7 @@ public class MainGUI extends JFrame {
     // TO RUN GUI BASED PROGRAM:
         // RUN MAINGUI.JAVA TO INTERACT WITH VISUAL-BASED UNO GAME.
         // AS MENU PROMPT OPENS, ENTER A VALID NUMBER OF PLAYERS & ENGAGE AS A GROUP
-        // FOLLOW GAMES RULES PRESENTED IN MENU OPTION
+        // FOLLOW GAMES PRESENTED IN MENU OPTION
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override

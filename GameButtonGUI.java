@@ -73,13 +73,6 @@ public class GameButtonGUI extends JButton {
         Graphics2D gameGraphics = (Graphics2D) graphics.create();
         gameGraphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        if (isHovered == true) {
-            gameGraphics.setColor(hoverColor);
-        } else {
-            gameGraphics.setColor(defaultColor);
-        }
-        
-        gameGraphics.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
         super.paintComponent(graphics);
         gameGraphics.dispose();
     }

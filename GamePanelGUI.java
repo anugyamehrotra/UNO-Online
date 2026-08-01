@@ -120,21 +120,41 @@ public class GamePanelGUI extends JPanel {
      * Initializes buttons & respective positons of 'Play', 'Rules', & 'Quit' for the Main Menu
      */
     private void setupMenuButtons() {
+
+
         // button types
         menuPlayButton = new GameButtonGUI("Play");
         menuRulesButton = new GameButtonGUI("Rules");
         menuQuitButton = new GameButtonGUI("Quit");
 
         // button qualities & sizing
+
+        menuPlayButton.setOpaque(false);
+        menuPlayButton.setContentAreaFilled(false);
+        menuPlayButton.setBorderPainted(false);
+        menuPlayButton.setForeground(Color.WHITE);
+
+        menuRulesButton.setOpaque(false);
+        menuRulesButton.setContentAreaFilled(false);
+        menuRulesButton.setBorderPainted(false);
+        menuRulesButton.setForeground(Color.WHITE);
+
+        menuQuitButton.setOpaque(false);
+        menuQuitButton.setContentAreaFilled(false);
+        menuQuitButton.setBorderPainted(false);
+        menuQuitButton.setForeground(Color.WHITE);
+
+
         int buttonImageWidth = 200;
         int buttonImageHeight = 60;
         int imageOriginalWidth = (1107 - buttonImageWidth) / 2; 
         int imageOriginalHeight = 380;
 
         // button on-screen positions
-        menuPlayButton.setBounds(imageOriginalWidth, imageOriginalHeight, buttonImageWidth, buttonImageHeight);
-        menuRulesButton.setBounds(imageOriginalWidth, imageOriginalHeight + 80, buttonImageWidth, buttonImageHeight);
-        menuQuitButton.setBounds(imageOriginalWidth, imageOriginalHeight + 160, buttonImageWidth, buttonImageHeight);
+        menuPlayButton.setBounds(imageOriginalWidth, imageOriginalHeight - 11, buttonImageWidth, buttonImageHeight);
+        menuRulesButton.setBounds(imageOriginalWidth, imageOriginalHeight + 82, buttonImageWidth, buttonImageHeight);
+        menuQuitButton.setBounds(imageOriginalWidth, imageOriginalHeight + 174, buttonImageWidth, buttonImageHeight);
+        
 
         // action listener to enter game
         menuPlayButton.addActionListener(new ActionListener() {
@@ -573,7 +593,7 @@ public class GamePanelGUI extends JPanel {
         String fileName = "";
         String fileType = ".png";
 
-        // locate type of card & assign to a set file-name
+        // locate type of card & assign to a set file-name for card sorting
         if (value.equals("change") || value.equals("+4") || color.equals("wild")) {
             relativeFilePath = relativeFilePath + "wild-spec_cards/";
             
