@@ -99,14 +99,14 @@ Before you begin, ensure you have the following installed on your system:
 Open your terminal (Command Prompt, PowerShell, or macOS/Linux Terminal) and run the following command to clone the project:
 
 ```bash
-git clone https://github.com/anugyamehrotra/UNO.git
+git clone https://github.com/anugyamehrotra/UNO-Online.git
 ```
 
 ### Step 2: Navigate to the Project Directory
 Once the cloning process is complete, change your active directory to the newly created project folder:
 
 ```bash
-cd UNO
+cd UNO-Online
 ```
 
 ### Step 3: Verify Assets (GUI Requirement)
