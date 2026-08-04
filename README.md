@@ -12,6 +12,13 @@ The game supports 2 to 10 players in a local pass-and-play format. The core game
 
 In GUI mode, players interact with styled buttons and anti-aliased visual card layouts. In CLI mode, player hands and cards are rendered dynamically in ASCII art representations.
 
+
+### Discover Here
+
+<img width="980" height="680" alt="example_play_screen_variant_1" src="https://github.com/user-attachments/assets/41533399-e5dc-41dd-91cb-fb075e90fc23" />
+
+
+
 ---
 
 ## Features & Languages Used & External Dependencies
