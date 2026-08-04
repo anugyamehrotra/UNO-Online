@@ -18,7 +18,6 @@ public class Deck {
         cards.add(c);
     }
 
-    
     /** Method to dynamically initialize an UNO Deck 
      * Iterates into color & action sets and assigns to attribute values of an UNO Card
      * Dynamically shuffle initialized deck into a random set

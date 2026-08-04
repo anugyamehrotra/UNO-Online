@@ -128,7 +128,6 @@ public class GamePanelGUI extends JPanel {
         menuQuitButton = new GameButtonGUI("Quit");
 
         // button qualities & sizing
-
         menuPlayButton.setOpaque(false);
         menuPlayButton.setContentAreaFilled(false);
         menuPlayButton.setBorderPainted(false);

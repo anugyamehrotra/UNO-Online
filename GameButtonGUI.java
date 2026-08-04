@@ -13,8 +13,6 @@ public class GameButtonGUI extends JButton {
     
     // Game Button Attributes
     private boolean isHovered = false;
-    private Color defaultColor = new Color(40, 40, 40, 220);
-    private Color hoverColor = new Color(80, 80, 80, 255);
     private Color textColor = Color.WHITE;
 
     /**
