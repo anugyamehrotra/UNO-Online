@@ -1,4 +1,4 @@
-<img width="2447" height="610" alt="Group 70 (1)" src="https://github.com/user-attachments/assets/4b1b1227-f901-42be-baf4-074545eb9432" />
+<img width="2447" height="610" alt="uno_online_image_banner" src="https://github.com/user-attachments/assets/4b1b1227-f901-42be-baf4-074545eb9432" />
 
 # UNO Online
 
