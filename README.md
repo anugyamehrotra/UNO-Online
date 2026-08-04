@@ -15,9 +15,9 @@ In GUI mode, players interact with styled buttons and anti-aliased visual card l
 
 ### Discover Here
 
-<img width="980" height="680" alt="example_play_screen_variant_1" src="https://github.com/user-attachments/assets/41533399-e5dc-41dd-91cb-fb075e90fc23" />
-
-
+<img width="700" height="480" alt="example_play_screen_variant_1" src="https://github.com/user-attachments/assets/356fdd5d-1541-47e2-81f4-9ece7a5f535c" />
+<br><br>
+<img width="700" height="480" alt="example_play_screen_variant_2" src="https://github.com/user-attachments/assets/41533399-e5dc-41dd-91cb-fb075e90fc23" />
 
 ---
 
@@ -56,7 +56,7 @@ In GUI mode, players interact with styled buttons and anti-aliased visual card l
 
 ## Project Structure
 
-```text
+```bash
 UNO-Online/
 │
 ├── assets/                          # GUI Graphical Assets
@@ -80,11 +80,64 @@ UNO-Online/
 
 ```
 
+## Installation
+
+Follow these steps to download, compile, and run the UNO project from GitHub on your local machine.
+
+### Prerequisites
+Before you begin, ensure you have the following installed on your system:
+* **Java Development Kit (JDK):** Version 8 or higher is required to compile and execute the Java files. You can verify your current installation by running `java -version` and `javac -version` in your terminal.
+* **Git:** Required to securely clone the repository to your desktop.
+
+---
+
+### Step 1: Clone the Repository
+Open your terminal (Command Prompt, PowerShell, or macOS/Linux Terminal) and run the following command to clone the project:
+
+```bash
+git clone https://github.com/anugyamehrotra/UNO.git
+```
+
+### Step 2: Navigate to the Project Directory
+Once the cloning process is complete, change your active directory to the newly created project folder:
+
+```bash
+cd UNO
+```
+
+### Step 3: Verify Assets (GUI Requirement)
+Check your files to ensure that the `assets/` folder is present in the root directory of the project. The graphical version of the game relies heavily on this directory for rendering card images, background frames, and UI elements. 
+
+### Step 4: Compile the Source Code
+Compile all the Java source files in the directory to prepare the game for execution. Run the following command:
+
+```bash
+javac *.java
+```
+> **Note:** This command compiles all `.java` files in the directory (such as `Main.java`, `MainGUI.java`, `Card.java`, etc.) and generates the corresponding `.class` bytecode files required by the Java Virtual Machine.
+
+### Step 5: Run the Game
+This project features two distinct ways to play. Choose the command that corresponds to your preferred gameplay mode:
+
+**Option A: Terminal Version**
+To play the text-based console version with multi-line ASCII card graphics, run:
+```bash
+java Main
+```
+
+**Option B: GUI Version**
+To play the visual version utilizing Java Swing, smooth graphic assets, and mouse interactions, run:
+```bash
+java MainGUI
+```
+
+---
+
 ## License
 
 This project is open-source and available under the standard MIT License.
 
-```text
+```bash
 MIT License
 
 Copyright (c) 2026 Anugya Mehrotra
