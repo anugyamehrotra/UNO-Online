@@ -17,34 +17,34 @@ In GUI mode, players interact with styled buttons and anti-aliased visual card l
 ## Features & Languages Used & External Dependencies
 
 ### Key Features
-* **Dual Execution Modes**: Play via terminal text prompts with multi-line ASCII card representations (`Main.java`) or via a Java Swing interface (`MainGUI.java`)
-* **Complete Deck Engine**: Generates a standard deck including color number cards (0–9), action cards (+2, Skip, Reverse), and Wild cards (+4, Change Color).
-* **Dynamic Card Interactions**: Card playability is checked using `canPlayOn()` rules matching card color, card value, or Wild card status.
+* **Dual Execution Modes**: The project offers a complete terminal-based console experience (`Main.java`) featuring multi-line ASCII card representations, alongside a fully interactive Java Swing graphical interface (`MainGUI.java`). Both modes include comprehensive input validation loops using regular expressions (`\d+`) to prevent crashes from non-numeric or out-of-range user inputs.
+* **Complete Deck Engine & Dynamic Shuffling**: The system generates a mathematically accurate standard deck consisting of color number cards (one '0' and two '1-9' per color), action cards (two of each '+2', 'Skip', and 'Reverse' per color), and Wild cards (four standard, four '+4'). The deck utilizes a custom backward-iterating shuffle algorithm, dynamically swapping individual cards with random unshuffled selections to ensure absolute randomness.
+* **Dynamic Card Interactions & State Management**: Playability is strictly enforced via a `canPlayOn()` boolean check that validates color matching, value matching, or Wild card status before allowing a move. The game dynamically increments or decrements the `currentPlayerIndex` based on an `isReversed` boolean state to seamlessly control forward and backward turn flows.
 * **Action Card Handlers**:
-  * **Reverse (`↺`)**: Reverses play direction; handles two-player turn-skipping logic.
-  * **Skip (`Ø`)**: Forces the next player in sequence to forfeit their turn.
-  * **Draw 2 (`+2`)**: Forces the next player to draw two cards and forfeit their turn.
-  * **Wild Color Change (`⊚`)**: Allows the player to select a new active color (Red, Blue, Green, Yellow).
-  * **Wild Draw 4 (`+4`)**: Prompts for a new active color and forces the next player to draw four cards.
+  * **Reverse (`↺`)**: Reverses the internal play direction boolean; specifically includes an edge-case handler for two-player games to trigger an extra turn progression, preventing a player from unintentionally skipping their own turn.
+  * **Skip (`Ø`)**: Immediately triggers the `nextTurn()` function without prompting the targeted player, forcing the next player in the sequence to forfeit their turn.
+  * **Draw 2 (`+2`)**: Forces the next sequential player to draw two cards directly from the initialized draw pile via a loop and subsequently forfeits their turn.
+  * **Wild Color Change (`⊚`)**: Allows the active player to select a new active color (Red, Blue, Green, Yellow), which dynamically overwrites the Wild card's internal color attribute via `setColor()` to validate subsequent plays.
+  * **Wild Draw 4 (`+4`)**: Combines the color-change prompt mechanism with an immediate draw sequence that deals four cards to the subsequent player before skipping their turn.
 * **Custom Graphical Interface**:
-  * **Anti-Aliased Custom Rendering**: Uses `Graphics2D` rendering hints for smooth visual components and card assets.
-  * **Interactive Controls**: Single-click to select and elevate cards (20px vertical offset float effect); double-click to play.
-  * **Smooth Asset Scaling**: Custom image scaling helper (`getHighQualityIcon`) loads smooth card graphics from the assets folder.
-  * **Dynamic Path Mapping**: Automatically maps `Card` objects to matching file paths (e.g., `assets/red_cards/Red_Skip.png` or `assets/wild-spec_cards/Wild_Draw_4.png`).
-* **ASCII Hand Rendering**: Formats player hands horizontally into 5-line vertical ASCII block grids during terminal gameplay.
-* **Deck Recycling**: Automatically recycles discarded cards back into the draw pile when empty, retaining only the top card on the discard stack.
+  * **Interactive Controls & Click Detection**: The GUI monitors device-click timestamps (`System.currentTimeMillis()`) to differentiate player actions. It uses a 300-millisecond threshold to distinguish between a single-click (which visually elevates a selected card by 20 pixels) and a double-click (which confirms the action to play the card or draw from the pile).
+  * **Anti-Aliased Custom Rendering**: Uses `Graphics2D` with `RenderingHints.KEY_ANTIALIASING` applied in the overridden `paintComponent` method to ensure smooth visual components and rounded backgrounds.
+  * **Dynamic Asset Path Mapping**: A custom image scaling helper (`getHighQualityIcon`) loads card graphics by automatically mapping `Card` objects to file paths. It dynamically constructs directory strings (e.g., matching a Red Skip to `assets/red_cards/Red_Skip.png`), automatically falling back to `.jpg` extensions if the standard `.png` is missing.
+* **ASCII Hand Rendering**: For terminal gameplay, a player's hand is dynamically formatted into a detailed 2D string matrix. The engine isolates individual card strings into rows and columns to print 5-line vertical ASCII block grids side-by-side horizontally across the screen.
+* **Deck Recycling**: The engine automatically detects empty draw piles by removing the top card from the discard stack, recycling all underlying discarded cards back into the draw pile, and reshuffling to keep the game continuous.
+* **Win Validation**: Game loops actively validate win conditions after every valid turn, using the `hasWon()` method to check if the active player's array list size has reached exactly zero.
 
 ### Languages & Frameworks Used
-* **Java**: Core programming language.
-* **Java Swing & AWT**: Used for UI components (`JFrame`, `JPanel`, `JButton`, `Graphics2D`, `Image`, `JOptionPane`).
+
+* **Java**: The core programming language used to build the complete backend game logic, object models, terminal interface, and graphical UI.
+* **Java Swing & AWT**: Utilized heavily for all graphical rendering and window management. The project specifically leverages UI components like `JFrame`, `JPanel`, and custom transparent `JButton` models, alongside `JOptionPane` for seamless turn-transition pop-ups and color selection dialogs.
 * **Figma**: UI layout design and visual asset mockups.
 
 ### External Dependencies
-* **Standard Java Development Kit (JDK 8 or higher)**: No third-party external libraries are required. The project relies entirely on built-in standard Java packages:
-  * `java.util.*` (ArrayList, Scanner)
-  * `java.awt.*` (Color, Font, Graphics, Graphics2D, RenderingHints, Image, Desktop, Cursor, MouseEvent)
-  * `javax.swing.*` (JFrame, JPanel, JButton, ImageIcon, JOptionPane, SwingUtilities)
-
+* **Standard Java Development Kit (JDK)**: No third-party external libraries are required. The project relies entirely on built-in standard Java packages:
+  * `java.util`: Relied upon heavily for dynamic array data structures (`ArrayList`) to hold dynamic decks and player hands, as well as for parsing terminal user input (`Scanner`).
+  * `java.awt`: Used across graphical components for window styling, custom fonts, hex colors, cursor modifications (`Cursor.HAND_CURSOR`), mouse event tracking (`MouseListener`), and desktop URI web browsing.
+  * `javax.swing`: Manages the application lifecycle (`SwingUtilities.invokeLater`), core visual frameworks, image icon generation (`ImageIcon`), and system dialog prompts without needing external UI toolkits.
 ---
 
 ## Project Structure
