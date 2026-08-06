@@ -112,15 +112,7 @@ cd UNO-Online
 ### Step 3: Verify Assets (GUI Requirement)
 Check your files to ensure that the `assets/` folder is present in the root directory of the project. The graphical version of the game relies heavily on this directory for rendering card images, background frames, and UI elements. 
 
-### Step 4: Compile the Source Code
-Compile all the Java source files in the directory to prepare the game for execution. Run the following command:
-
-```bash
-javac *.java
-```
-> **Note:** This command compiles all `.java` files in the directory (such as `Main.java`, `MainGUI.java`, `Card.java`, etc.) and generates the corresponding `.class` bytecode files required by the Java Virtual Machine.
-
-### Step 5: Run the Game
+### Step 4: Run the Game
 This project features two distinct ways to play. Choose the command that corresponds to your preferred gameplay mode:
 
 **Option A: Terminal Version**
