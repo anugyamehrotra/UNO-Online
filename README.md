@@ -137,6 +137,34 @@ java MainGUI
 
 ---
 
+## How to Play UNO Online
+
+Depending on your preferred way to play, UNO Online offers two fully featured modes: a text-based Terminal Interface and a graphical Java Swing Interface. Below are the interaction controls and navigation steps for each version.
+
+### Terminal (CLI) Mode
+To launch the terminal version, run the `Main.java` file. 
+
+*   **Main Menu Navigation:** The game is entirely text-based & operates within an IDE terminal. When prompted at the main menu, type `"play"` or `"start"` to begin a game, `"rules"` or `"help"` to receive a pop-up to the official UNO rules, or `"exit"` or `"quit"` to close the application.
+*   **Game Setup:** You will be prompted to enter the number of players. Input a valid number between 2 and 10. 
+*   **Playing Cards:** Your deck is dynamically rendered in multi-line ASCII art. To play a card, type the numeric index of the card you wish to use (ranging from `0` to your total hand size minus one) and press Enter.
+*   **Handling Action Cards:** If you play a Wild or +4 card, the terminal will pause and prompt you to manually type your new desired color (`"Red"`, `"Blue"`, `"Green"`, or `"Yellow"`).
+*   **Exiting Mid-Game:** Whenever it is your turn to choose a card, you can safely exit the game session by typing `"exit"`, `"quit"`, or `"close"`. 
+
+### Graphical (GUI) Mode
+To launch the visual version of the game, run the `MainGUI.java` file. 
+
+*   **Main Menu Navigation:** When prompted at the main menu GUI, click `Play` to start the game, `Rules` to receive a pop-up with the official UNO rules, or `Exit` to close the game application.
+*   **Game Setup:** Clicking `Play` opens a standard dialog box. Type a numeric value between 2 and 10 to establish the player count and click "OK" or press Enter.
+*   **Turn Transitions:** A pop-up dialog will appear between turns instructing you to pass the device to the next specific player.
+*   **Selecting and Playing Cards:**
+    *   **Select (Single-Click):** Single-click any card in your hand to select it. The game uses device-click actions to register this action, visually elevating your chosen card to display your selection. You can single-click the card again to deselect it.
+    *   **Play (Double-Click):** To confirm your move and play the selected card to the discard pile, you must double-click any desired card in the player slot.
+*   **Drawing Cards:** If you do not have any valid cards to play, you can draw a new card by double-clicking the main draw pile. 
+*   **Handling Action Cards:** Playing a Wild or +4 card triggers a dropdown dialog box. Use your mouse to select your new active color from the provided list and click "OK".
+*   **Exiting Mid-Game:** At any point in the game, simply close the GUI application to quit. 
+
+---
+
 ## License
 
 This project is open-source and available under the standard MIT License.
