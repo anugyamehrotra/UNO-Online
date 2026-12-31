@@ -190,6 +190,8 @@ SOFTWARE.
 
 Built by [Anugya Mehrotra](https://github.com/anugyamehrotra) & [CreativeLapse](https://github.com/CreativeLapse)
 
+JavaGUI (`MainGUI.java`, `GameButton.java` & `GamePanel.java`) built in assistance with [Google Antigravity](https://antigravity.google/)
+
 * **UNO Game Rules**: Mechanics and rule logic are modeled after official UNO game standards (refer to [UNO Rules](https://www.unorules.com/)).
 * **UI/UX Design**: Interface mockups and visual asset layout constructed using Figma.
 * **Java Swing**: Developed using standard Java AWT and Swing GUI utility toolkits.
